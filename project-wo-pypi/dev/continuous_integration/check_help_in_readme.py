@@ -146,7 +146,7 @@ def main() -> int:
     overwrite = bool(args.overwrite)
 
     this_dir = pathlib.Path(os.path.realpath(__file__)).parent
-    repo_root = this_dir.parent
+    repo_root = this_dir.parent.parent
     pth = repo_root / "README.rst"
 
     text = pth.read_text(encoding="utf-8")
