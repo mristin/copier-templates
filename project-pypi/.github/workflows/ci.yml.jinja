@@ -50,8 +50,8 @@ jobs:
         run: coveralls --service=github
         if: github.event.repository.fork == false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          COVERALLS_FLAG_NAME: ${{ matrix.python-version }}
+          GITHUB_TOKEN: ${{ "{{" }} secrets.GITHUB_TOKEN {{ "}}" }}
+          COVERALLS_FLAG_NAME: ${{ "{{" }} matrix.python-version {{ "}}" }}
           COVERALLS_PARALLEL: true
 
   Finish-Coveralls:
@@ -66,4 +66,4 @@ jobs:
           pip3 install --upgrade coveralls
           coveralls --finish --service=github
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ "{{" }} secrets.GITHUB_TOKEN {{ "}}" }}
